@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+import brandmark from "../assets/brandmark.png";
+import foolscap from "../assets/foolscap-sheer.png";
+---
+
+<section class="flex grow flex-col place-content-center place-items-center gap-4.5 py-8 lg:gap-6">
+  <div class="w-48">
+    <Image src={foolscap} class="base" width="256" alt="" />
+  </div>
+  <div class="px-4 text-center">
+    <h1 class="mb-4 text-3xl lg:mb-6 lg:text-5xl">Merrymade Games</h1>
+    <p>Making games by hand, & sharing the process.</p>
+  </div>
+</section>

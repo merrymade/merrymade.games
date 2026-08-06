@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+import FormattedDate from "./FormattedDate.astro";
+
+const writs = (
+  await getCollection("writs", ({ data }) => {
+    return data.draft === false;
+  })
+).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+
+// function getImage(src: string): ImageMetadata {
+//   const images = import.meta.glob<{ default: ImageMetadata }>(
+//     "src/assets/media/*.{jpeg,jpg,png,gif}",
+//   );
+
+//   if (!images[src])
+//     throw new Error(`"${src}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`);
+
+//   return images[src]();
+// }
+---
+
+<ol class="divide-y border-t">
+  {
+    writs.map((post) => (
+      <li class="">
+        <a href={`/writs/${post.id}/`}>
+          <article class="flex flex-col lg:flex-row">
+            <div class="flex-1 lg:border-r">
+              <div class="gap-4 px-4 pt-4 pb-1.5 text-left">
+                <p class="date">
+                  <FormattedDate date={post.data.published} />
+                </p>
+                {post.data.category && <h1 class="text-2xl">{post.data.category}</h1>}
+              </div>
+
+              {post.data.cover && (
+                <Image width={720} src={post.data.cover.src} alt={post.data.cover.alt} />
+              )}
+            </div>
+            <div class="flex-2 px-4 py-8 text-left lg:px-8">
+              <h1 class="mb-3 text-3xl lg:mt-1">{post.data.title}</h1>
+              <p>{post.data.about}</p>
+            </div>
+          </article>
+        </a>
+      </li>
+    ))
+  }
+</ol>

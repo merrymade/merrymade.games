@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  category?: string;
+  published?: Date;
+  cover?: {
+    src: ImageMetadata;
+    alt: string;
+    credits?: string;
+    link?: string;
+    caption?: string;
+  };
+}
+const { title, category, published, cover } = Astro.props;
+---
+
+<Layout>
+  <div class="px-4">
+    <div class="mx-auto w-full max-w-prose">
+      <a href="/">
+        <p class="py-2 font-semibold">Home</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="ticks"></div>
+
+  <div class="border-b">
+    <div class="px-4">
+      <div class="mx-auto max-w-prose py-4">
+        {category && <p class="mb-1 text-xl font-semibold lg:text-2xl">{category}</p>}
+        <p class="text-sm">
+          {
+            published && (
+              <time datetime={published.toISOString()}>
+                {published.toLocaleDateString("en-us", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                  weekday: "long",
+                })}
+              </time>
+            )
+          }
+        </p>
+      </div>
+    </div>
+    {
+      cover && (
+        <figure class="group text-center">
+          <div class="relative z-0">
+            <Image
+              class="mx-auto aspect-video w-full object-cover object-center"
+              width={1141}
+              src={cover.src}
+              alt={cover.alt}
+            />
+            {cover.credits && (
+              <div class="border-t">
+                <cite class="py-.5 absolute right-0 bottom-0 bg-fuchsia-50/80 px-1 text-sm opacity-40 transition-opacity group-hover:opacity-100">
+                  <a class="" href={cover.link}>
+                    {cover.credits}
+                  </a>
+                </cite>
+              </div>
+            )}
+          </div>
+          {cover.caption && <figcaption class="py-1 text-sm">{cover.caption}</figcaption>}
+        </figure>
+      )
+    }
+  </div>
+
+  <div class="px-4">
+    <div class="mx-auto mt-6 max-w-prose">
+      <h1 class="mb-2 text-4xl lg:mb-6 lg:text-5xl">{title}</h1>
+      <main class="writ">
+        <slot />
+      </main>
+    </div>
+  </div>
+</Layout>

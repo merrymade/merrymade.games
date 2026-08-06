@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import Writ from "../../layouts/Writ.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("writs");
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Writ
+  title={post.data.title}
+  published={post.data.published}
+  category={post.data.category}
+  cover={post.data.cover}><Content /></Writ
+>

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/*@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));*/
+
+:root {
+  /*--blee-upon-1: oklch(12.9% 0.042 264.695);
+  --blee-upon-2: oklch(27.9% 0.041 260.031);
+  --blee-upon-3: oklch(44.6% 0.043 257.281);
+
+  --blee-ground-1: oklch(98.4% 0.003 247.858);
+  --blee-ground-2: oklch(98.4% 0.003 247.858);
+  --blee-ground-3: oklch(98.4% 0.003 247.858);
+
+  --blee-mark-1: #;
+  --blee-mark-2: #;
+  --blee-mark-3: #;*/
+
+  --text: hsl(267, 9%, 30%);
+  --text-h: hsl(257, 37%, 4%);
+  --bg: hsl(0, 0%, 100%);
+
+  --border: hsl(260, 6%, 90%); /*oklch(89% 0.04 325.661)*/
+  --code-bg: hsl(52, 27%, 94%);
+  --accent: hsl(274, 100%, 62%);
+  --accent-bg: hsla(274, 100%, 62%, 0.1);
+  --accent-border: hsla(274, 100%, 62%, 0.5);
+  --social-bg: hsla(52, 27%, 94%, 0.5);
+  --shadow: hsla(0, 0%, 0%, 0.1) 0 10px 15px -3px, hsla(0, 0%, 0%, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: hsl(218, 11%, 65%);
+    --text-h: hsl(220, 14%, 96%);
+    --bg: hsl(231, 14%, 10%);
+    --border: hsl(230, 12%, 20%);
+    --code-bg: hsl(233, 13%, 14%);
+    --accent: hsl(270, 95%, 75%);
+    --accent-bg: hsla(270, 95%, 75%, 0.15);
+    --accent-border: hsla(270, 95%, 75%, 0.5);
+    --social-bg: hsla(235, 10%, 21%, 0.5);
+    --shadow: hsla(0, 0%, 0%, 0.4) 0 10px 15px -3px, hsla(0, 0%, 0%, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+@theme {
+  --color-frame: var(--border);
+
+  --color-heading: var(--text-h);
+  --color-body: var(--text);
+
+  --color-ground: var(--bg);
+
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-frame;
+  }
+
+  h1,
+  h2 {
+    @apply font-heading font-medium;
+    font-family: var(--heading);
+    font-weight: 500;
+    color: var(--text-h);
+  }
+
+  p,
+  figcaption {
+    @apply text-body;
+  }
+
+  code,
+  .counter {
+    font-family: var(--mono);
+    display: inline-flex;
+    border-radius: 4px;
+    color: var(--text-h);
+  }
+
+  code {
+    font-size: 15px;
+    line-height: 135%;
+    padding: 4px 8px;
+    background: var(--code-bg);
+  }
+}
+
+@layer components {
+  .ticks {
+    @apply border-frame relative z-10 w-full border-b;
+
+    &::before,
+    &::after {
+      content: "";
+
+      @apply absolute top-[-5.5px] border-[6px] border-transparent;
+    }
+
+    &::before {
+      @apply border-l-frame left-0;
+    }
+    &::after {
+      @apply border-r-frame right-0;
+    }
+  }
+
+  .writ {
+    & > p {
+      @apply text-body mb-4;
+    }
+  }
+}

@@ -1,0 +1,95 @@
+---
+import Youtube from "../assets/icons/youtube.svg";
+import Discord from "../assets/icons/discord.svg";
+import X from "../assets/icons/x.svg";
+import UserGroup from "../assets/icons/user-group.svg";
+import LightBulb from "../assets/icons/light-bulb.svg";
+import Github from "../assets/icons/github.svg";
+---
+
+<section class="flex flex-col text-center lg:flex-row lg:text-left">
+  <div class="border-frame flex-1 border-b p-8 lg:border-r lg:border-b-0">
+    <LightBulb class="mb-4 inline-block size-6 fill-[hsl(334.17deg_67.92%_41.57%)]" />
+    <h2 class="mb-2 text-xl lg:text-2xl">Work</h2>
+    <p>Follow along with the endeavour.</p>
+    <ul>
+      <li>
+        <a href="https://youtube.com/@MerrymadeGames" target="_blank">
+          <Youtube class="size-5 fill-[#FF0000]" />
+          YouTube
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/merrymade" target="_blank">
+          <Github class="size-5 fill-current" />
+          GitHub</a
+        >
+      </li>
+      <!-- <li>
+        <a href="/about"> About us </a>
+      </li> -->
+    </ul>
+  </div>
+
+  <div id="social" class="flex-1 px-5 py-6 lg:p-8">
+    <UserGroup class="mb-4 inline-block size-6 fill-[hsl(334.17deg_67.92%_41.57%)]" />
+    <h2 class="mb-2 text-xl lg:text-2xl">Fellowship</h2>
+    <p>Join the merriment.</p>
+    <ul>
+      <li>
+        <a href="https://discord.gg/MgujhTRNtz" target="_blank">
+          <Discord class="size-5 fill-current" />
+          Discord</a
+        >
+      </li>
+      <li>
+        <a href="https://x.com/MerrymadeGames" target="_blank">
+          <X class="size-5 fill-current" />
+          X.com</a
+        >
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 8px;
+    margin: 32px 0 0;
+
+    a {
+      color: var(--text-h);
+      font-size: 16px;
+      border-radius: 6px;
+      background: var(--social-bg);
+      display: flex;
+      padding: 6px 12px;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: box-shadow 0.3s;
+
+      &:hover {
+        box-shadow: var(--shadow);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      margin-top: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      li {
+        flex: 1 1 calc(50% - 8px);
+      }
+
+      a {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+</style>
